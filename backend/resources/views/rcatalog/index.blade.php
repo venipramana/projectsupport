@@ -3,10 +3,6 @@
 @section('title', 'Katalog Administration')
 @section('header-title', 'Katalog Administration')
 
-@section('custom-head')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-@endsection
-
 @section('content')
 <!-- SECTION DONUT CHART SUMMARY -->
 <div class="summary-section" style="margin-bottom: 2rem;">

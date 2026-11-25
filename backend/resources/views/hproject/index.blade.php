@@ -4,7 +4,6 @@
 @section('header-title', 'Progress Project: ' . $project->project_name)
 
 @section('custom-head')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 @endsection
 
@@ -804,7 +803,6 @@
 @endsection
 
 @section('custom-scripts')
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
     flatpickr(".datepicker", {
         dateFormat: "d-m-Y",

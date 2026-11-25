@@ -3,12 +3,6 @@
 @section('title', 'Kanban Progress')
 @section('header-title', 'Kanban Progress')
 
-@section('custom-head')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-@endsection
-
 @section('custom-styles')
 <style>
     /* Metric / KPI Cards */

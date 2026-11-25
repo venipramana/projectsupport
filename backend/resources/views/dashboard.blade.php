@@ -4,7 +4,6 @@
 @section('header-title', 'Overview')
 
 @section('custom-head')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     /* Dashboard Layout Grid */
     .dashboard-container {

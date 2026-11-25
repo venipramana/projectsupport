@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @yield('custom-head')
     <style>
         :root {
@@ -26,6 +27,30 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
+        }
+
+        /* Focus Ring Visibility */
+        :focus-visible {
+            outline: 2.5px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus {
+            top: 10px;
         }
 
         body {
@@ -132,6 +157,10 @@
         }
 
         .nav-section {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
             color: var(--text-main);
             font-size: 1.05rem;
             font-weight: 700;
@@ -146,7 +175,7 @@
             transition: color 0.3s ease;
         }
 
-        .nav-section:hover {
+        .nav-section:hover, .nav-section:focus-visible {
             color: var(--primary);
         }
 
@@ -342,8 +371,8 @@
             font-size: 0.85rem;
             margin-bottom: 1rem;
         }
-        #pw-alert.error { background: rgba(239, 68, 68, 0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
-        #pw-alert.success { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+        #pw-alert.error { background: rgba(239, 68, 68, 0.15); color: #991b1b; border: 1px solid rgba(239,68,68,0.3); font-weight: 500; }
+        #pw-alert.success { background: rgba(16, 185, 129, 0.15); color: #065f46; border: 1px solid rgba(16,185,129,0.3); font-weight: 500; }
 
         /* Main Content */
         main {
@@ -442,15 +471,16 @@
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
     <button type="button" class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()"
             title="Sembunyikan menu" aria-label="Sembunyikan menu" aria-expanded="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
 
-    <aside>
+    <aside aria-label="Sidebar Navigasi">
         <div class="logo">
-            <svg viewBox="0 0 100 100" width="40" height="40">
+            <svg aria-hidden="true" viewBox="0 0 100 100" width="40" height="40">
                 <!-- Top-Left -->
                 <path d="M 50 45 Q 15 45 15 25 A 20 20 0 0 1 45 10 Q 50 20 50 45 Z" fill="#c4aa82" />
                 <!-- Top-Right -->
@@ -466,59 +496,70 @@
             </div>
         </div>
         
-        @if(Auth::user() && Auth::user()->levelpengguna == 0)
-        <div class="nav-section" onclick="toggleMenu('menu-referensi', this)">
-            Referensi
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
-        <div class="nav-submenu {{ request()->routeIs('pengguna.*', 'rdirektorat.*', 'rproject.*') ? 'open' : '' }}" id="menu-referensi">
-            <a href="{{ route('pengguna.index') ?? '#' }}" class="nav-item {{ request()->routeIs('pengguna.*') ? 'active' : '' }}">Pengguna</a>
-            <a href="{{ route('rdirektorat.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rdirektorat.*') ? 'active' : '' }}">Direktorat</a>
-            <a href="{{ route('rproject.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rproject.*') ? 'active' : '' }}">Status Projects</a>
-        </div>
-        
-        <div class="nav-section" onclick="toggleMenu('menu-transaksi', this)">
-            Transaksi
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
-        <div class="nav-submenu {{ request()->routeIs('rrkap.*', 'rcatalog.*', 'project.*', 'nonproject.*', 'kanban.*', 'backup.*') ? 'open' : '' }}" id="menu-transaksi">
-            <a href="{{ route('rrkap.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rrkap.*') ? 'active' : '' }}">RKAP</a>
-            <a href="{{ route('rcatalog.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rcatalog.*') ? 'active' : '' }}">Katalog</a>
-            <a href="{{ route('project.index') ?? '#' }}" class="nav-item {{ request()->routeIs('project.*') ? 'active' : '' }}">Project</a>
-            <a href="{{ route('kanban.index') ?? '#' }}" class="nav-item {{ request()->routeIs('kanban.*') ? 'active' : '' }}">Kanban Progress</a>
-            <a href="{{ route('nonproject.index') ?? '#' }}" class="nav-item {{ request()->routeIs('nonproject.*') ? 'active' : '' }}">Non Project</a>
-            <a href="{{ route('backup.index') ?? '#' }}" class="nav-item {{ request()->routeIs('backup.*') ? 'active' : '' }}">Backup Database</a>
-        </div>
-        @endif
-        
-        <div class="nav-section" onclick="toggleMenu('menu-laporan', this)">
-            Laporan
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
-        <div class="nav-submenu {{ request()->routeIs('laporan.*') || request()->routeIs('dashboard') ? 'open' : '' }}" id="menu-laporan">
-            <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
-            <a href="{{ route('laporan.progress') }}" class="nav-item {{ request()->routeIs('laporan.progress') ? 'active' : '' }}">Project</a>
-            <a href="{{ route('laporan.nonproject') }}" class="nav-item {{ request()->routeIs('laporan.nonproject') ? 'active' : '' }}">Non Project</a>
-            <a href="{{ route('laporan.kegiatan_bulanan') }}" class="nav-item {{ request()->routeIs('laporan.kegiatan_bulanan') ? 'active' : '' }}">Kegiatan Bulanan</a>
-        </div>
-        
-        <div class="spacer"></div>
-
-        <div class="user-profile" onclick="openPasswordModal()">
-            <div class="avatar">{{ substr(Auth::user()->nama ?? 'U', 0, 1) }}</div>
-            <div class="user-info">
-                <span class="user-name">{{ Auth::user()->nama ?? 'User' }}</span>
-                <span class="user-email">{{ Auth::user()->idpengguna ?? 'ID' }}</span>
+        <nav aria-label="Menu Utama" style="display:flex; flex-direction:column; flex-grow:1;">
+            @if(Auth::user() && Auth::user()->levelpengguna == 0)
+            <button type="button" class="nav-section {{ request()->routeIs('pengguna.*', 'rdirektorat.*', 'rproject.*') ? 'open' : '' }}" 
+                    onclick="toggleMenu('menu-referensi', this)" 
+                    aria-expanded="{{ request()->routeIs('pengguna.*', 'rdirektorat.*', 'rproject.*') ? 'true' : 'false' }}" 
+                    aria-controls="menu-referensi">
+                Referensi
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-submenu {{ request()->routeIs('pengguna.*', 'rdirektorat.*', 'rproject.*') ? 'open' : '' }}" id="menu-referensi">
+                <a href="{{ route('pengguna.index') ?? '#' }}" class="nav-item {{ request()->routeIs('pengguna.*') ? 'active' : '' }}">Pengguna</a>
+                <a href="{{ route('rdirektorat.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rdirektorat.*') ? 'active' : '' }}">Direktorat</a>
+                <a href="{{ route('rproject.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rproject.*') ? 'active' : '' }}">Status Projects</a>
             </div>
-        </div>
+            
+            <button type="button" class="nav-section {{ request()->routeIs('rrkap.*', 'rcatalog.*', 'project.*', 'nonproject.*', 'kanban.*', 'backup.*') ? 'open' : '' }}" 
+                    onclick="toggleMenu('menu-transaksi', this)" 
+                    aria-expanded="{{ request()->routeIs('rrkap.*', 'rcatalog.*', 'project.*', 'nonproject.*', 'kanban.*', 'backup.*') ? 'true' : 'false' }}" 
+                    aria-controls="menu-transaksi">
+                Transaksi
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-submenu {{ request()->routeIs('rrkap.*', 'rcatalog.*', 'project.*', 'nonproject.*', 'kanban.*', 'backup.*') ? 'open' : '' }}" id="menu-transaksi">
+                <a href="{{ route('rrkap.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rrkap.*') ? 'active' : '' }}">RKAP</a>
+                <a href="{{ route('rcatalog.index') ?? '#' }}" class="nav-item {{ request()->routeIs('rcatalog.*') ? 'active' : '' }}">Katalog</a>
+                <a href="{{ route('project.index') ?? '#' }}" class="nav-item {{ request()->routeIs('project.*') ? 'active' : '' }}">Project</a>
+                <a href="{{ route('kanban.index') ?? '#' }}" class="nav-item {{ request()->routeIs('kanban.*') ? 'active' : '' }}">Kanban Progress</a>
+                <a href="{{ route('nonproject.index') ?? '#' }}" class="nav-item {{ request()->routeIs('nonproject.*') ? 'active' : '' }}">Non Project</a>
+                <a href="{{ route('backup.index') ?? '#' }}" class="nav-item {{ request()->routeIs('backup.*') ? 'active' : '' }}">Backup Database</a>
+            </div>
+            @endif
+            
+            <button type="button" class="nav-section {{ request()->routeIs('laporan.*') || request()->routeIs('dashboard') ? 'open' : '' }}" 
+                    onclick="toggleMenu('menu-laporan', this)" 
+                    aria-expanded="{{ request()->routeIs('laporan.*') || request()->routeIs('dashboard') ? 'true' : 'false' }}" 
+                    aria-controls="menu-laporan">
+                Laporan
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-submenu {{ request()->routeIs('laporan.*') || request()->routeIs('dashboard') ? 'open' : '' }}" id="menu-laporan">
+                <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
+                <a href="{{ route('laporan.progress') }}" class="nav-item {{ request()->routeIs('laporan.progress') ? 'active' : '' }}">Project</a>
+                <a href="{{ route('laporan.nonproject') }}" class="nav-item {{ request()->routeIs('laporan.nonproject') ? 'active' : '' }}">Non Project</a>
+                <a href="{{ route('laporan.kegiatan_bulanan') }}" class="nav-item {{ request()->routeIs('laporan.kegiatan_bulanan') ? 'active' : '' }}">Kegiatan Bulanan</a>
+            </div>
+            
+            <div class="spacer"></div>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="btn-logout">Sign Out</button>
-        </form>
+            <div class="user-profile" onclick="openPasswordModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPasswordModal();}" aria-label="Profil pengguna dan ubah password">
+                <div class="avatar" aria-hidden="true">{{ substr(Auth::user()->nama ?? 'U', 0, 1) }}</div>
+                <div class="user-info">
+                    <span class="user-name">{{ Auth::user()->nama ?? 'User' }}</span>
+                    <span class="user-email">{{ Auth::user()->idpengguna ?? 'ID' }}</span>
+                </div>
+            </div>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-logout">Sign Out</button>
+            </form>
+        </nav>
     </aside>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <header>
             <h1>@yield('header-title', 'Overview')</h1>
         </header>
@@ -527,26 +568,26 @@
     </main>
 
     <!-- Password Change Modal -->
-    <div class="modal-overlay" id="passwordModal">
+    <div class="modal-overlay" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle" aria-hidden="true">
         <div class="password-modal">
             <div class="modal-header">
-                <h3>Ubah Password</h3>
-                <button class="modal-close" onclick="closePasswordModal()">&times;</button>
+                <h3 id="pwModalTitle">Ubah Password</h3>
+                <button type="button" class="modal-close" onclick="closePasswordModal()" aria-label="Tutup modal ubah password">&times;</button>
             </div>
-            <div id="pw-alert"></div>
+            <div id="pw-alert" role="alert"></div>
             <form id="passwordForm">
                 @csrf
                 <div class="pw-form-group">
-                    <label>Password Lama</label>
-                    <input type="password" name="current_password" required>
+                    <label for="current_password">Password Lama</label>
+                    <input type="password" id="current_password" name="current_password" required autocomplete="current-password">
                 </div>
                 <div class="pw-form-group">
-                    <label>Password Baru</label>
-                    <input type="password" name="new_password" required minlength="6">
+                    <label for="new_password">Password Baru</label>
+                    <input type="password" id="new_password" name="new_password" required minlength="6" autocomplete="new-password">
                 </div>
                 <div class="pw-form-group">
-                    <label>Konfirmasi Password Baru</label>
-                    <input type="password" name="new_password_confirmation" required minlength="6">
+                    <label for="new_password_confirmation">Konfirmasi Password Baru</label>
+                    <input type="password" id="new_password_confirmation" name="new_password_confirmation" required minlength="6" autocomplete="new-password">
                 </div>
                 <button type="submit" class="btn-primary" id="btn-submit-pw">Simpan Password</button>
             </form>
@@ -558,8 +599,9 @@
     <script>
         function toggleMenu(menuId, headerElement) {
             const menu = document.getElementById(menuId);
-            menu.classList.toggle('open');
+            const isOpen = menu.classList.toggle('open');
             headerElement.classList.toggle('open');
+            headerElement.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
         // Sidebar Collapsible
@@ -599,6 +641,7 @@
                 const header = menu.previousElementSibling;
                 if(header && header.classList.contains('nav-section')) {
                     header.classList.add('open');
+                    header.setAttribute('aria-expanded', 'true');
                 }
             });
 
@@ -613,16 +656,53 @@
             updateSidebarToggle();
         });
 
-        // Password Modal Logic
+        // Password Modal Logic & Focus Trap
+        let lastFocusedElement = null;
+
         function openPasswordModal() {
-            document.getElementById('passwordModal').classList.add('active');
+            lastFocusedElement = document.activeElement;
+            const modal = document.getElementById('passwordModal');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
             document.getElementById('passwordForm').reset();
             document.getElementById('pw-alert').style.display = 'none';
+            setTimeout(() => {
+                const firstInput = document.getElementById('current_password');
+                if (firstInput) firstInput.focus();
+            }, 50);
         }
 
         function closePasswordModal() {
-            document.getElementById('passwordModal').classList.remove('active');
+            const modal = document.getElementById('passwordModal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            if (lastFocusedElement) {
+                lastFocusedElement.focus();
+            }
         }
+
+        // Close on Escape & trap focus
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('passwordModal');
+            if (!modal || !modal.classList.contains('active')) return;
+
+            if (e.key === 'Escape') {
+                closePasswordModal();
+            } else if (e.key === 'Tab') {
+                const focusable = modal.querySelectorAll('button, input, [tabindex="0"]');
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    last.focus();
+                    e.preventDefault();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    first.focus();
+                    e.preventDefault();
+                }
+            }
+        });
 
         document.getElementById('passwordForm').addEventListener('submit', function(e) {
             e.preventDefault();

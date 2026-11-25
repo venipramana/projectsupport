@@ -98,13 +98,39 @@ class ProjectController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'catalog_version' => 'required',
+        $validated = $request->validate([
+            'project_name' => 'required|string|max:255',
+            'catalog_version' => 'required|string|max:50',
+            'direktorat' => 'nullable|integer',
+            'bagian' => 'nullable|string|max:255',
+            'pic_name' => 'nullable|string|max:255',
+            'no_surat' => 'nullable|string|max:255',
+            'tanggal' => 'nullable|string',
+            'tanggal_awal' => 'nullable|string',
+            'tanggal_akhir' => 'nullable|string',
+            'tgl_update' => 'nullable|string',
+            'catatan' => 'nullable|string',
+            'rproject' => 'nullable|integer',
+            'leadby' => 'nullable|string|max:50',
+            'supportby' => 'nullable|string|max:50',
+            'vul_passed' => 'nullable|integer',
+            'id_catalog' => 'nullable|integer',
+            'byvendor' => 'nullable|integer',
+            'vendorname' => 'nullable|string|max:255',
+            'rkap' => 'nullable|string|max:255',
+            'bsurkap' => 'nullable|string',
         ], [
-            'catalog_version.required' => 'Catalog Version mandatory harus diisi.'
+            'catalog_version.required' => 'Catalog Version mandatory harus diisi.',
+            'project_name.required' => 'Nama Project mandatory harus diisi.'
         ]);
 
-        $data = $request->all();
+        $data = $request->only([
+            'direktorat', 'bagian', 'pic_name', 'no_surat', 'tanggal',
+            'project_name', 'tanggal_awal', 'tanggal_akhir', 'catatan',
+            'rproject', 'leadby', 'supportby', 'tgl_update',
+            'vul_passed', 'id_catalog', 'catalog_version', 'byvendor',
+            'vendorname', 'rkap', 'bsurkap'
+        ]);
 
         // Convert dates from dd-mm-yyyy to Y-m-d
         $dateFields = ['tanggal', 'tanggal_awal', 'tanggal_akhir', 'tgl_update'];
@@ -161,14 +187,40 @@ class ProjectController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'catalog_version' => 'required',
+        $validated = $request->validate([
+            'project_name' => 'required|string|max:255',
+            'catalog_version' => 'required|string|max:50',
+            'direktorat' => 'nullable|integer',
+            'bagian' => 'nullable|string|max:255',
+            'pic_name' => 'nullable|string|max:255',
+            'no_surat' => 'nullable|string|max:255',
+            'tanggal' => 'nullable|string',
+            'tanggal_awal' => 'nullable|string',
+            'tanggal_akhir' => 'nullable|string',
+            'tgl_update' => 'nullable|string',
+            'catatan' => 'nullable|string',
+            'rproject' => 'nullable|integer',
+            'leadby' => 'nullable|string|max:50',
+            'supportby' => 'nullable|string|max:50',
+            'vul_passed' => 'nullable|integer',
+            'id_catalog' => 'nullable|integer',
+            'byvendor' => 'nullable|integer',
+            'vendorname' => 'nullable|string|max:255',
+            'rkap' => 'nullable|string|max:255',
+            'bsurkap' => 'nullable|string',
         ], [
-            'catalog_version.required' => 'Catalog Version mandatory harus diisi.'
+            'catalog_version.required' => 'Catalog Version mandatory harus diisi.',
+            'project_name.required' => 'Nama Project mandatory harus diisi.'
         ]);
 
         $project = Project::findOrFail($id);
-        $data = $request->all();
+        $data = $request->only([
+            'direktorat', 'bagian', 'pic_name', 'no_surat', 'tanggal',
+            'project_name', 'tanggal_awal', 'tanggal_akhir', 'catatan',
+            'rproject', 'leadby', 'supportby', 'tgl_update',
+            'vul_passed', 'id_catalog', 'catalog_version', 'byvendor',
+            'vendorname', 'rkap', 'bsurkap'
+        ]);
 
         // Convert dates from dd-mm-yyyy to Y-m-d
         $dateFields = ['tanggal', 'tanggal_awal', 'tanggal_akhir', 'tgl_update'];

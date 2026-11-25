@@ -3,11 +3,6 @@
 @section('title', 'Non Project Administration')
 @section('header-title', 'Non Project Administration')
 
-@section('custom-head')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-@endsection
-
 @section('content')
 <div class="actions-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
     <form action="{{ route('nonproject.index') }}" method="GET" style="display: flex; gap: 0.75rem; align-items: center;">

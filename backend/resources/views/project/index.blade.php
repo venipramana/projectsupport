@@ -3,10 +3,6 @@
 @section('title', 'Data Project')
 @section('header-title', 'Data Project')
 
-@section('custom-head')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-@endsection
-
 @section('custom-styles')
 <style>
     .actions-bar {
@@ -386,15 +382,16 @@
 
     <div class="table-container">
         <table class="data-table">
+            <caption class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Daftar Data Project</caption>
             <thead>
                 <tr>
-                    <th style="display:none;">ID</th>
-                    <th>Nama Project</th>
-                    <th>Tanggal</th>
-                    <th>Direktorat</th>
-                    <th>Status</th>
-                    <th>RKAP</th>
-                    <th>Aksi</th>
+                    <th scope="col" style="display:none;">ID</th>
+                    <th scope="col">Nama Project</th>
+                    <th scope="col">Tanggal</th>
+                    <th scope="col">Direktorat</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">RKAP</th>
+                    <th scope="col">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -477,11 +474,11 @@
 </div>
 
 <!-- Create Modal -->
-<div id="createModal" class="modal">
+<div id="createModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="createModalTitle" aria-hidden="true">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Tambah Project</h2>
-            <button class="btn-close" onclick="closeModal('createModal')">&times;</button>
+            <h2 id="createModalTitle">Tambah Project</h2>
+            <button type="button" class="btn-close" onclick="closeModal('createModal')" aria-label="Tutup modal tambah project">&times;</button>
         </div>
         <form action="{{ route('project.store') }}" method="POST">
             @csrf
@@ -623,11 +620,11 @@
 </div>
 
 <!-- Edit Modal -->
-<div id="editModal" class="modal">
+<div id="editModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle" aria-hidden="true">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>Edit Project</h2>
-            <button class="btn-close" onclick="closeModal('editModal')">&times;</button>
+            <h2 id="editModalTitle">Edit Project</h2>
+            <button type="button" class="btn-close" onclick="closeModal('editModal')" aria-label="Tutup modal edit project">&times;</button>
         </div>
         <form id="editForm" method="POST">
             @csrf
@@ -772,7 +769,6 @@
 @endsection
 
 @section('custom-scripts')
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
     // Initialize datepickers
     flatpickr(".datepicker", {
@@ -813,13 +809,52 @@
         });
     });
 
+    let lastActiveModalTrigger = null;
+
     function openModal(id) {
-        document.getElementById(id).classList.add('active');
+        lastActiveModalTrigger = document.activeElement;
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => {
+            const firstFocusable = modal.querySelector('input:not([type="hidden"]), select, textarea, button');
+            if (firstFocusable) firstFocusable.focus();
+        }, 50);
     }
 
     function closeModal(id) {
-        document.getElementById(id).classList.remove('active');
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastActiveModalTrigger) {
+            lastActiveModalTrigger.focus();
+        }
     }
+
+    // Escape and Tab focus-trap handler for project modals
+    document.addEventListener('keydown', function(e) {
+        const activeModal = document.querySelector('.modal.active');
+        if (!activeModal) return;
+
+        if (e.key === 'Escape') {
+            closeModal(activeModal.id);
+        } else if (e.key === 'Tab') {
+            const focusables = activeModal.querySelectorAll('button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])');
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                last.focus();
+                e.preventDefault();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                first.focus();
+                e.preventDefault();
+            }
+        }
+    });
 
     function openEditModal(dataStr) {
         let data = dataStr;
