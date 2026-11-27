@@ -353,7 +353,7 @@
             outline: none;
             border-color: var(--primary);
         }
-        .btn-primary {
+        .password-modal .btn-primary {
             width: 100%;
             padding: 0.75rem;
             border-radius: 8px;

@@ -770,14 +770,15 @@
 
 @section('custom-scripts')
 <script>
-    // Initialize datepickers
-    flatpickr(".datepicker", {
-        dateFormat: "d-m-Y",
-        allowInput: true
-    });
-
-    // Default date fields to current date
+    // Initialize datepickers & default dates after deferred Vite modules load
     document.addEventListener("DOMContentLoaded", function() {
+        if (typeof flatpickr !== 'undefined') {
+            flatpickr(".datepicker", {
+                dateFormat: "d-m-Y",
+                allowInput: true
+            });
+        }
+
         const defaultDateInputs = document.querySelectorAll('.default-today');
         const today = new Date();
         const yyyy = today.getFullYear();

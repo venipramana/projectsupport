@@ -95,8 +95,8 @@ DB_CONNECTION=mysql
 DB_HOST=mysql              # nama container MySQL di network db_default
 DB_PORT=3306
 DB_DATABASE=pm
-DB_USERNAME=vipi
-DB_PASSWORD=123
+DB_USERNAME=username
+DB_PASSWORD=password
 
 # Nginx
 NGINX_PORT=8000            # port akses aplikasi dari host
@@ -125,8 +125,8 @@ DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=3306
 DB_DATABASE=pm
-DB_USERNAME=vipi
-DB_PASSWORD=123
+DB_USERNAME=username
+DB_PASSWORD=password
 
 # Redis (session, cache, queue)
 REDIS_CLIENT=phpredis
@@ -139,7 +139,7 @@ QUEUE_CONNECTION=redis
 
 # MinIO (object storage untuk evidence)
 MINIO_ACCESS_KEY=admin
-MINIO_SECRET_KEY=adminminio
+MINIO_SECRET_KEY=admin
 MINIO_REGION=us-east-1
 MINIO_BUCKET=ises
 MINIO_ENDPOINT=http://minio:9000
